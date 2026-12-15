@@ -10,4 +10,7 @@ public interface EstudianteRepository extends JpaRepository<Estudiante, Long> {
     Optional<Estudiante> findByCodigo(String codigo);
     Optional<Estudiante> findByDni(String dni);
     Optional<Estudiante> findByCorreoElectronico(String correoElectronico);
+    boolean existsByCodigoAndIdNot(String codigo, Long id);
+    boolean existsByDniAndIdNot(String dni, Long id);
+    boolean existsByCorreoElectronicoAndIdNot(String correoElectronico, Long id);
 }
