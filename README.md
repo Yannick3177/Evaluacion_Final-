@@ -15,6 +15,8 @@ Aplicación académica para registrar y administrar estudiantes. La solución es
 3. En `frontend`, ejecuta `npm install` y `npm run dev`.
 4. Abre la URL que muestra Vite (por defecto `http://localhost:5173`).
 
+Con ambos servicios activos, puedes recorrer el flujo de registro, login y CRUD con `./scripts/smoke-api.ps1` desde PowerShell. El script usa un correo de prueba único en cada ejecución.
+
 La API está en `http://localhost:8080/api`. No se crea una cuenta docente por defecto: el primer usuario se registra desde la pantalla de acceso.
 
 ## Rutas principales
