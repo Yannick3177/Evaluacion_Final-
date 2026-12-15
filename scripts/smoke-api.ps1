@@ -8,6 +8,21 @@ $Password = 'PruebaLocal-2026'
 
 Write-Host "Probando API en $BaseUrl con $Email"
 $credentials = @{ correo = $Email; password = $Password } | ConvertTo-Json
+
+function Assert-Unauthorized([scriptblock]$Request, [string]$Label) {
+    try {
+        & $Request
+        throw "$Label debería haber respondido HTTP 401."
+    } catch {
+        if (-not $_.Exception.Response -or [int]$_.Exception.Response.StatusCode -ne 401) { throw }
+        Write-Host "Correcto: $Label fue rechazado con HTTP 401."
+    }
+}
+
+Assert-Unauthorized { Invoke-RestMethod -Method Get -Uri "$BaseUrl/students" } 'Una solicitud sin token'
+$wrongCredentials = @{ correo = $Email; password = 'Contraseña-incorrecta-2026' } | ConvertTo-Json
+Assert-Unauthorized { Invoke-RestMethod -Method Post -Uri "$BaseUrl/auth/login" -ContentType 'application/json' -Body $wrongCredentials } 'Una contraseña incorrecta'
+
 $registration = Invoke-RestMethod -Method Post -Uri "$BaseUrl/auth/register" `
     -ContentType 'application/json' -Body $credentials
 if (-not $registration.token) { throw 'El registro no devolvió un JWT.' }

@@ -11,7 +11,7 @@ Aplicación académica para registrar y administrar estudiantes. La solución es
 ## Puesta en marcha
 
 1. Inicia MySQL con `docker compose up -d mysql`.
-2. En `backend`, puedes copiar `.env.example` a `.env` y ajustar sus valores. Ejecuta `mvn spring-boot:run`.
+2. El esquema está en `backend/database/schema.sql`; la aplicación también crea y actualiza las tablas al iniciar. En `backend`, puedes copiar `.env.example` a `.env` y ajustar sus valores. Ejecuta `mvn spring-boot:run`.
 3. En `frontend`, ejecuta `npm install` y `npm run dev`.
 4. Abre la URL que muestra Vite (por defecto `http://localhost:5173`).
 
