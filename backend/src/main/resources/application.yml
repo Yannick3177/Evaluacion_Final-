@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: aula-clara-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/aula_clara?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:aula_user}
+    password: ${DB_PASSWORD:aula_local_2026}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    time-zone: America/Lima
+app:
+  jwt:
+    secret: ${JWT_SECRET:c2VjcmV0by1sb2NhbC1kZS1hdWxhLWNsYXJhLW11eS1zZWd1cm8tMjAyNg==}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
