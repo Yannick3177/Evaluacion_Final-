@@ -23,4 +23,4 @@ app:
     secret: ${JWT_SECRET:c2VjcmV0by1sb2NhbC1kZS1hdWxhLWNsYXJhLW11eS1zZWd1cm8tMjAyNg==}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   cors:
-    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173,http://127.0.0.1:5173}
