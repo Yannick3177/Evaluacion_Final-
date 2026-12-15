@@ -11,11 +11,24 @@ Aplicación académica para registrar y administrar estudiantes. La solución es
 ## Puesta en marcha
 
 1. Inicia MySQL con `docker compose up -d mysql`.
-2. En `backend`, copia `.env.example` a `.env` o configura las variables indicadas en el archivo. Ejecuta `mvn spring-boot:run`.
+2. En `backend`, puedes copiar `.env.example` a `.env` y ajustar sus valores. Ejecuta `mvn spring-boot:run`.
 3. En `frontend`, ejecuta `npm install` y `npm run dev`.
 4. Abre la URL que muestra Vite (por defecto `http://localhost:5173`).
 
-La API está en `http://localhost:8080/api`; la documentación de rutas y el usuario inicial se detallan más abajo conforme se completen los módulos.
+La API está en `http://localhost:8080/api`. No se crea una cuenta docente por defecto: el primer usuario se registra desde la pantalla de acceso.
+
+## Rutas principales
+
+| Método | Ruta | Acceso | Uso |
+| --- | --- | --- | --- |
+| POST | `/api/auth/register` | Público | Crear cuenta y recibir JWT |
+| POST | `/api/auth/login` | Público | Iniciar sesión y recibir JWT |
+| GET | `/api/students` | JWT | Listar estudiantes |
+| POST | `/api/students` | JWT | Registrar estudiante |
+| PUT | `/api/students/{id}` | JWT | Actualizar estudiante |
+| DELETE | `/api/students/{id}` | JWT | Eliminar estudiante |
+
+Las credenciales de ejemplo de MySQL sirven solo para desarrollo local. Para un despliegue, define contraseñas propias y un `JWT_SECRET` Base64 de al menos 32 bytes.
 
 ## Estructura
 
